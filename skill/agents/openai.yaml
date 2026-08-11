@@ -1,0 +1,4 @@
+interface:
+  display_name: "耳机佩戴测试分析与报告"
+  short_description: "分析耳机佩戴测试数据并生成待审核 DOCX 与审计包"
+  default_prompt: "Use $analyze-earphone-wear-test to analyze the supplied earphone wear-test data and generate a review-gated DOCX report with an auditable analysis package."
