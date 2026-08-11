@@ -116,18 +116,38 @@ class QualityIssue(ContractModel):
     remediation: str | None = None
 
 
+OutcomeType = Literal["continuous", "ordinal", "binary", "categorical", "time_to_event"]
+
+
+class RejectedMethod(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    method: str = Field(min_length=1)
+    reason: str = Field(min_length=1)
+
+
 class AnalysisSpec(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     analysis_id: str = Field(min_length=1)
     outcome: str = Field(min_length=1)
+    outcome_type: OutcomeType
     role: Literal["primary", "secondary", "exploratory"]
-    design: str = Field(min_length=1)
+    design: AnalysisDesign
+    group_count: int = Field(ge=1)
     method: str = Field(min_length=1)
-    effect_size: str = Field(min_length=1)
-    confidence_level: float = Field(default=0.95, gt=0.0, lt=1.0)
-    multiplicity_strategy: str = Field(min_length=1)
-    rejected_alternatives: list[str] = Field(default_factory=list)
+    inference_eligible: bool = True
+    effect_size: str | None = None
+    confidence_level: float | None = Field(default=0.95, gt=0.0, lt=1.0)
+    multiplicity_strategy: str | None = None
+    pairing_key: str | None = None
+    duration_field: str | None = None
+    event_status_field: str | None = None
+    comparison_id: str | None = None
+    family_id: str | None = None
+    selection_rationale: str = Field(min_length=1)
+    diagnostics_considered: list[str] = Field(default_factory=list)
+    rejected_alternatives: list[RejectedMethod] = Field(default_factory=list)
 
 
 class AnalysisPlan(ContractModel):
