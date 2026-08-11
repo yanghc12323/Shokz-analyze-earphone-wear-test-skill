@@ -143,6 +143,8 @@ class AnalysisSpec(BaseModel):
     pairing_key: str | None = None
     duration_field: str | None = None
     event_status_field: str | None = None
+    group_field: str = "group_id"
+    value_field: str = "value"
     comparison_id: str | None = None
     family_id: str | None = None
     selection_rationale: str = Field(min_length=1)
