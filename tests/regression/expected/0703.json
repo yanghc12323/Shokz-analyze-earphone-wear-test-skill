@@ -1,0 +1,120 @@
+{
+  "human_factors_baseline_approval": {
+    "reviewer_role": null,
+    "status": "pending"
+  },
+  "result": {
+    "batch_id": "0703",
+    "discomfort_onset": {
+      "event_field_present": false,
+      "formal_time_summary_authorized": false,
+      "observed_count": 32,
+      "positive_count": 17,
+      "zero_count": 15
+    },
+    "gender_counts": {
+      "女": 18,
+      "男": 14
+    },
+    "input_safety": {
+      "direct_identifier_column_count_removed": 4,
+      "photos_included": false,
+      "raw_feedback_included": false,
+      "raw_identifier_values_included": false
+    },
+    "input_sha256": "5d616065df307f98b0dddce2b4c55779d5d64b8b1aa5040a90cea998d8204c21",
+    "metrics": {
+      "comfort": {
+        "max": 9.0,
+        "mean": 5.9375,
+        "median": 6.0,
+        "min": 2.0,
+        "n": 32,
+        "sample_sd": 2.0310096012
+      },
+      "overall_wear": {
+        "max": 9.0,
+        "mean": 6.3125,
+        "median": 7.0,
+        "min": 3.0,
+        "n": 32,
+        "sample_sd": 1.8038936382
+      },
+      "passive_noise_reduction": {
+        "max": 5.0,
+        "mean": 3.125,
+        "median": 3.0,
+        "min": 1.0,
+        "n": 32,
+        "sample_sd": 1.0395408416
+      },
+      "stability": {
+        "max": 10.0,
+        "mean": 8.375,
+        "median": 9.0,
+        "min": 4.0,
+        "n": 32,
+        "sample_sd": 1.1570262216
+      }
+    },
+    "quality_issues": [
+      {
+        "affected_ids": [],
+        "code": "SAMPLE_FLOW_MISMATCH",
+        "evidence": {
+          "report_analyzed_n": 30,
+          "report_group_counts": {
+            "M": 15,
+            "S": 15
+          },
+          "report_recruited_n": 30,
+          "workbook_group_counts": {
+            "M": 17,
+            "S": 15
+          },
+          "workbook_row_count": 32
+        },
+        "message": "Workbook rows, narrative recruitment, and report analysis populations disagree.",
+        "remediation": "Confirm the frozen analysis population and factual exclusions before using historical results as a comparison baseline.",
+        "schema_version": "1.0",
+        "scope": "run",
+        "severity": "warning"
+      },
+      {
+        "affected_ids": [],
+        "code": "DISCOMFORT_ZERO_AMBIGUOUS",
+        "evidence": {
+          "event_field_present": false,
+          "nonblank_count": 32,
+          "zero_count": 15
+        },
+        "message": "Zero discomfort onset exists without a separate event-status definition.",
+        "remediation": "Obtain the source definition for zero and a separate event indicator before time-to-event inference.",
+        "schema_version": "1.0",
+        "scope": "metric",
+        "severity": "warning"
+      }
+    ],
+    "report_analyzed_n": 30,
+    "report_group_counts": {
+      "M": 15,
+      "S": 15
+    },
+    "report_recruited_n": 30,
+    "schema_version": "1.0",
+    "wear_duration": {
+      "max": 180.0,
+      "mean": 111.53125,
+      "median": 120.0,
+      "min": 55.0,
+      "n": 32,
+      "sample_sd": 23.0679002988
+    },
+    "workbook_group_counts": {
+      "M": 17,
+      "S": 15
+    },
+    "workbook_row_count": 32
+  },
+  "schema_version": "1.0"
+}

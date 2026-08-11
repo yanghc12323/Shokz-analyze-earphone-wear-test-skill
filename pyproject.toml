@@ -40,6 +40,7 @@ addopts = "-p no:cacheprovider"
 norecursedirs = ["pytest-cache-files-*"]
 filterwarnings = [
   "ignore:datetime.datetime.utcnow\\(\\) is deprecated.*:DeprecationWarning:lifelines.fitters.coxph_fitter",
+  "ignore:Workbook contains no default style.*:UserWarning:openpyxl.styles.stylesheet",
 ]
 
 [tool.ruff]
@@ -49,3 +50,4 @@ line-length = 100
 [tool.mypy]
 python_version = "3.11"
 strict = true
+mypy_path = "skill/scripts"

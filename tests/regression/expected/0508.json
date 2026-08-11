@@ -1,0 +1,100 @@
+{
+  "human_factors_baseline_approval": {
+    "reviewer_role": null,
+    "status": "pending"
+  },
+  "result": {
+    "batch_id": "0508",
+    "discomfort_onset": {
+      "event_field_present": false,
+      "formal_time_summary_authorized": false,
+      "observed_count": 25,
+      "positive_count": 14,
+      "zero_count": 11
+    },
+    "gender_counts": {
+      "女": 12,
+      "男": 13
+    },
+    "input_safety": {
+      "direct_identifier_column_count_removed": 4,
+      "photos_included": false,
+      "raw_feedback_included": false,
+      "raw_identifier_values_included": false
+    },
+    "input_sha256": "b4e26d120328bdbc0435b49a108af6340fb90aba734e9f8a787a3e07f4109572",
+    "metrics": {
+      "comfort": {
+        "max": 9.0,
+        "mean": 6.8,
+        "median": 7.0,
+        "min": 3.0,
+        "n": 25,
+        "sample_sd": 1.5811388301
+      },
+      "overall_wear": {
+        "max": 9.0,
+        "mean": 6.88,
+        "median": 8.0,
+        "min": 3.0,
+        "n": 25,
+        "sample_sd": 1.6663333
+      },
+      "passive_noise_reduction": {
+        "max": 5.0,
+        "mean": 3.24,
+        "median": 3.0,
+        "min": 1.0,
+        "n": 25,
+        "sample_sd": 1.1284207253
+      },
+      "stability": {
+        "max": 10.0,
+        "mean": 8.76,
+        "median": 9.0,
+        "min": 7.0,
+        "n": 25,
+        "sample_sd": 0.9695359715
+      }
+    },
+    "quality_issues": [
+      {
+        "affected_ids": [],
+        "code": "DISCOMFORT_ZERO_AMBIGUOUS",
+        "evidence": {
+          "event_field_present": false,
+          "nonblank_count": 25,
+          "zero_count": 11
+        },
+        "message": "Zero discomfort onset exists without a separate event-status definition.",
+        "remediation": "Obtain the source definition for zero and a separate event indicator before time-to-event inference.",
+        "schema_version": "1.0",
+        "scope": "metric",
+        "severity": "warning"
+      }
+    ],
+    "report_analyzed_n": 25,
+    "report_group_counts": {
+      "L": 7,
+      "M": 9,
+      "S": 9
+    },
+    "report_recruited_n": 25,
+    "schema_version": "1.0",
+    "wear_duration": {
+      "max": 150.0,
+      "mean": 112.16,
+      "median": 120.0,
+      "min": 55.0,
+      "n": 25,
+      "sample_sd": 23.5313266378
+    },
+    "workbook_group_counts": {
+      "L": 7,
+      "M": 9,
+      "S": 9
+    },
+    "workbook_row_count": 25
+  },
+  "schema_version": "1.0"
+}

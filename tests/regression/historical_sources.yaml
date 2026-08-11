@@ -1,0 +1,38 @@
+schema_version: "1.0"
+source_directory: D:/YHC/Skill/历史反馈问卷（4月之后）
+batches:
+  "0408":
+    workbook: 0408doing长时佩戴测试数据及可视化.xlsx
+    report_recruited_n: 30
+    report_analyzed_n: 30
+    report_group_counts: {L: 8, M: 15, S: 7}
+  "0508":
+    workbook: 0508doing长时佩戴测试数据及可视化.xlsx
+    report_recruited_n: 25
+    report_analyzed_n: 25
+    report_group_counts: {L: 7, M: 9, S: 9}
+  "0604":
+    workbook: 0604doing长时佩戴测试数据及可视化.xlsx
+    report_recruited_n: 28
+    report_analyzed_n: 27
+    report_group_counts: {L: 7, M: 9, S: 9}
+  "0624":
+    workbook: 0624doing长时佩戴测试数据及可视化.xlsx
+    report_recruited_n: 30
+    report_analyzed_n: 29
+    report_group_counts: {L: 3, M: 11, S: 15}
+  "0703":
+    workbook: 0703doing长时佩戴测试数据及可视化.xlsx
+    report_recruited_n: 30
+    report_analyzed_n: 30
+    report_group_counts: {M: 15, S: 15}
+  "0714":
+    workbook: 0714doing长时佩戴测试数据及可视化.xlsx
+    report_recruited_n: 18
+    report_analyzed_n: 18
+    report_group_counts: {M: 8, S: 10}
+  "0729":
+    workbook: 0729doing长时佩戴测试数据及可视化.xlsx
+    report_recruited_n: 30
+    report_analyzed_n: 30
+    report_group_counts: {M: 20, S: 10}
