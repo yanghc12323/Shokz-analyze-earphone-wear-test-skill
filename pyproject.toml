@@ -10,14 +10,14 @@ requires-python = ">=3.11,<3.13"
 dependencies = [
   "lifelines>=0.30,<0.31",
   "matplotlib>=3.9,<4",
-  "numpy>=2.0,<2.5",
+  "numpy==2.4.6",
   "openpyxl>=3.1,<4",
   "pandas>=2.2,<3.1",
   "Pillow>=11,<13",
   "pydantic>=2.10,<3",
   "python-docx>=1.1,<2",
   "PyYAML>=6.0,<7",
-  "scipy>=1.14,<2",
+  "scipy==1.17.1",
   "seaborn>=0.13,<0.14",
   "statsmodels>=0.14,<0.15",
 ]
@@ -30,6 +30,7 @@ dev = [
   "pytest>=8.3,<10",
   "pytest-cov>=6,<8",
   "ruff>=0.11,<1",
+  "scipy-stubs==1.17.1.5",
   "types-PyYAML>=6,<7",
 ]
 
