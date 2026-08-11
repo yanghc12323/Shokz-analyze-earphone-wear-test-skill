@@ -9,6 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 SchemaVersion = Literal["1.0"]
 DecisionMode = Literal["evidence_only", "pass_fail"]
+AnalysisDesign = Literal["independent", "paired", "repeated_measures"]
 QualitySeverity = Literal["blocking", "warning", "info"]
 QualityScope = Literal["run", "metric", "comparison", "photo"]
 
@@ -59,6 +60,8 @@ class ResolvedRequest(ContractModel):
 
     study_id: str = Field(min_length=1)
     decision_mode: DecisionMode = "evidence_only"
+    analysis_design: AnalysisDesign = "independent"
+    pairing_key: str | None = None
     request_summary: str | None = None
     primary_metrics: list[str] = Field(default_factory=list)
     comparison_ids: list[str] = Field(default_factory=list)
