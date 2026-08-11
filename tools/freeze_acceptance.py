@@ -13,12 +13,17 @@ INVENTORY_PATTERNS = (
     "pyproject.toml",
     "requirements.lock",
     "skill/SKILL.md",
+    "skill/agents/*.yaml",
     "skill/scripts/**/*.py",
     "skill/references/*.md",
+    "skill/assets/resolved-request.example.yaml",
     "skill/assets/earphone-wear-report-template.docx",
     "skill/assets/earphone-wear-test-input.xlsx",
     "adapters/**/*.py",
     "adapters/**/*.yaml",
+    "tools/*.py",
+    "tests/regression/*.py",
+    "tests/regression/historical_sources.yaml",
     "tests/regression/expected/*.json",
 )
 

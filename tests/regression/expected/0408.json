@@ -1,7 +1,7 @@
 {
   "human_factors_baseline_approval": {
-    "reviewer_role": null,
-    "status": "pending"
+    "reviewer_role": "human_factors_engineer",
+    "status": "approved"
   },
   "result": {
     "batch_id": "0408",

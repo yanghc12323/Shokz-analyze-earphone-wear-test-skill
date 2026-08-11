@@ -37,9 +37,15 @@ def _approved_fake_repo(root: Path) -> None:
 
 
 def test_freeze_refuses_pending_historical_baselines(runtime_path: Path) -> None:
+    fake_repo = runtime_path / "pending-repo"
+    _approved_fake_repo(fake_repo)
+    pending = fake_repo / "tests" / "regression" / "expected" / "0408.json"
+    payload = json.loads(pending.read_text(encoding="utf-8"))
+    payload["human_factors_baseline_approval"]["status"] = "pending"
+    pending.write_text(json.dumps(payload), encoding="utf-8")
     with pytest.raises(ValueError, match="not human-approved"):
         build_freeze_manifest(
-            repo_root=ROOT,
+            repo_root=fake_repo,
             output=runtime_path / "freeze-manifest.json",
         )
 
