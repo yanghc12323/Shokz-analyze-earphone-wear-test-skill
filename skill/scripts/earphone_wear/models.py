@@ -170,7 +170,11 @@ class RunManifest(ContractModel):
     study_id: str = Field(min_length=1)
     created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
     report_status: Literal[
-        "pending_human_factors_review", "approved", "released", "blocked"
+        "analysis_blocked",
+        "pending_human_factors_review",
+        "changes_requested",
+        "approved",
+        "released",
     ] = "pending_human_factors_review"
     input_hashes: dict[str, str] = Field(default_factory=dict)
     artifacts: list[ArtifactEntry] = Field(default_factory=list)

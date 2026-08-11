@@ -1,3 +1,5 @@
+import hashlib
+import json
 import shutil
 from collections.abc import Iterator
 from pathlib import Path
@@ -5,6 +7,7 @@ from uuid import uuid4
 
 import pandas as pd
 import pytest
+from docx import Document
 from earphone_wear.ingest import CanonicalData
 
 
@@ -72,3 +75,45 @@ def runtime_path() -> Iterator[Path]:
         yield root
     finally:
         shutil.rmtree(root, ignore_errors=True)
+
+
+@pytest.fixture
+def pending_release_package(runtime_path: Path) -> Path:
+    root = runtime_path / "run"
+    root.mkdir()
+    report = root / "report_pending_review.docx"
+    document = Document()
+    document.add_paragraph("待人因工程师审核")
+    document.sections[0].header.paragraphs[0].text = "耳机佩戴测试 | 待人因工程师审核"
+    document.save(report)
+    analysis = root / "analysis_results.json"
+    analysis.write_text('{"estimate": 1.2}\n', encoding="utf-8")
+
+    def sha256(path: Path) -> str:
+        return hashlib.sha256(path.read_bytes()).hexdigest()
+
+    manifest = {
+        "schema_version": "1.0",
+        "study_id": "wear-release",
+        "run_id": "run-001",
+        "report_status": "pending_human_factors_review",
+        "skill_version": "0.1.0",
+        "artifacts": [
+            {
+                "path": report.name,
+                "role": "pending_report",
+                "sha256": sha256(report),
+                "size_bytes": report.stat().st_size,
+            },
+            {
+                "path": analysis.name,
+                "role": "analysis_results",
+                "sha256": sha256(analysis),
+                "size_bytes": analysis.stat().st_size,
+            },
+        ],
+    }
+    (root / "run_manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    return root
