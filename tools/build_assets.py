@@ -12,6 +12,7 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUTPUT = ROOT / "skill" / "assets" / "earphone-wear-test-input.xlsx"
+DEFAULT_REPORT_TEMPLATE = ROOT / "skill" / "assets" / "earphone-wear-report-template.docx"
 
 
 def _frozen_sheet_view(match: re.Match[str]) -> str:
@@ -72,6 +73,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--node", type=Path, default=None)
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    parser.add_argument("--report-template-output", type=Path, default=DEFAULT_REPORT_TEMPLATE)
     args = parser.parse_args()
     node = args.node or find_node()
     command = [str(node), str(Path(__file__).with_suffix(".mjs")), str(args.output.resolve())]
@@ -82,6 +84,10 @@ def main() -> None:
     )
     patch_frozen_header_rows(args.output.resolve())
     args.output.with_suffix(args.output.suffix + ".inspect.ndjson").unlink(missing_ok=True)
+    sys.path.insert(0, str(ROOT / "skill" / "scripts"))
+    from earphone_wear.report import build_report_template
+
+    build_report_template(args.report_template_output.resolve())
 
 
 if __name__ == "__main__":
