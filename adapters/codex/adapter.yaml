@@ -1,0 +1,7 @@
+schema_version: "1.0"
+platform: codex
+skill_name: analyze-earphone-wear-test
+user_relative_path: .agents/skills/analyze-earphone-wear-test
+activation_hint: Use $analyze-earphone-wear-test or describe an earphone wear-test analysis task.
+discovery_check: Confirm the Skill appears in the Codex skill selector; restart Codex if a new Skill is not detected.
+official_documentation: https://developers.openai.com/codex/skills

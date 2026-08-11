@@ -1,0 +1,7 @@
+schema_version: "1.0"
+platform: claude-code
+skill_name: analyze-earphone-wear-test
+user_relative_path: .claude/skills/analyze-earphone-wear-test
+activation_hint: Use /analyze-earphone-wear-test or describe an earphone wear-test analysis task.
+discovery_check: Run /skills and confirm analyze-earphone-wear-test is listed.
+official_documentation: https://code.claude.com/docs/en/slash-commands

@@ -1,0 +1,7 @@
+schema_version: "1.0"
+platform: gemini-cli
+skill_name: analyze-earphone-wear-test
+user_relative_path: .gemini/skills/analyze-earphone-wear-test
+activation_hint: Ask Gemini CLI to use analyze-earphone-wear-test, or let it activate from a matching request.
+discovery_check: Run /skills reload and /skills list, then confirm analyze-earphone-wear-test is enabled.
+official_documentation: https://geminicli.com/docs/cli/skills/
