@@ -1,0 +1,10 @@
+schema_version: "1.0"
+study_id: synthetic-valid-independent
+decision_mode: evidence_only
+analysis_design: independent
+request_summary: 比较候选样机与参考样机的总体舒适度，不作通过/不通过判定。
+primary_metrics:
+  - overall_comfort
+comparison_ids:
+  - candidate_vs_reference
+photo_analysis_requested: false

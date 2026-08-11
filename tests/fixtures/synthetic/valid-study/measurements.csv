@@ -1,0 +1,13 @@
+measurement_id,participant_id,product_id,metric_id,value,scale_min,scale_max,scale_direction,wear_duration_min,discomfort_occurred,discomfort_onset_min
+M001,C001,candidate,overall_comfort,4.7,1,5,higher_is_better,60,false,
+M002,C002,candidate,overall_comfort,4.5,1,5,higher_is_better,60,false,
+M003,C003,candidate,overall_comfort,4.6,1,5,higher_is_better,60,false,
+M004,C004,candidate,overall_comfort,4.2,1,5,higher_is_better,60,true,48
+M005,C005,candidate,overall_comfort,4.4,1,5,higher_is_better,60,false,
+M006,C006,candidate,overall_comfort,4.8,1,5,higher_is_better,60,false,
+M007,R001,reference,overall_comfort,3.8,1,5,higher_is_better,60,true,35
+M008,R002,reference,overall_comfort,3.9,1,5,higher_is_better,60,false,
+M009,R003,reference,overall_comfort,4.0,1,5,higher_is_better,60,false,
+M010,R004,reference,overall_comfort,3.6,1,5,higher_is_better,60,true,40
+M011,R005,reference,overall_comfort,4.1,1,5,higher_is_better,60,false,
+M012,R006,reference,overall_comfort,3.7,1,5,higher_is_better,60,false,

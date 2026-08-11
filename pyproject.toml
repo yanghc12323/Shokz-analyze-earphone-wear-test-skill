@@ -35,8 +35,9 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
-pythonpath = ["skill/scripts"]
+pythonpath = [".", "skill/scripts"]
 addopts = "-p no:cacheprovider"
+norecursedirs = ["pytest-cache-files-*"]
 filterwarnings = [
   "ignore:datetime.datetime.utcnow\\(\\) is deprecated.*:DeprecationWarning:lifelines.fitters.coxph_fitter",
 ]

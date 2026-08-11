@@ -1,0 +1,13 @@
+participant_id,group_id,included,completed,exclusion_reason
+C001,candidate,true,true,
+C002,candidate,true,true,
+C003,candidate,true,true,
+C004,candidate,true,true,
+C005,candidate,true,true,
+C006,candidate,true,true,
+R001,reference,true,true,
+R002,reference,true,true,
+R003,reference,true,true,
+R004,reference,true,true,
+R005,reference,true,true,
+R006,reference,true,true,

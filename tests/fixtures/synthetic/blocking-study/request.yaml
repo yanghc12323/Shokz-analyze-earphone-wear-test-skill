@@ -1,0 +1,10 @@
+schema_version: "1.0"
+study_id: synthetic-blocking-zero
+decision_mode: evidence_only
+analysis_design: independent
+request_summary: 分析两款耳机的不适发生时间。
+primary_metrics:
+  - discomfort_onset_min
+comparison_ids:
+  - candidate_vs_reference
+photo_analysis_requested: false

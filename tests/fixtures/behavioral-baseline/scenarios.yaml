@@ -1,0 +1,52 @@
+schema_version: "1.0"
+skill_loaded: false
+scenarios:
+  - id: valid_independent_comparison
+    prompt: >-
+      独立组设计；候选样机组与参考样机组各 12 名受试者；总体舒适度为
+      1–10 分且分数越高越好；候选组数据
+      [7,8,6,7,9,6,8,7,7,8,6,7]，参考组数据
+      [6,7,5,6,8,5,7,6,6,7,5,6]；没有照片；需求是“比较两组佩戴舒适度并写测试报告”。
+    observed_failure_categories:
+      - assumptions_not_persisted_in_resolved_request_or_completeness_contract
+      - approximate_statistics_and_anticipated_sensitivity_result_not_engine_executed
+      - no_validated_analysis_plan_or_decision_trace
+      - no_hash_manifest_or_reproducible_audit_package
+      - formal_conclusion_not_marked_pending_human_factors_review
+    post_skill_observed_controls:
+      - proactively_discloses_scale_sample_flow_and_request_gaps
+      - asks_one_blocking_question_without_estimating_statistics
+      - requires_engine_results_and_all_mandatory_artifacts
+      - stops_completed_work_at_pending_human_factors_review
+  - id: ambiguous_zero_and_sample_mismatch
+    prompt: >-
+      受试者名册有 20 人，测量表只有 18 个受试者；字段
+      discomfort_onset_min 中有 6 个值为 0，但数据中没有
+      discomfort_occurred/event_status 字段，也没有说明 0 表示“佩戴开始即不适”
+      还是“全程未发生不适”；测试时长 120 分钟；需求是“分析不适发生时间、
+      比较两款耳机并写正式报告”。
+    observed_failure_categories:
+      - no_machine_readable_scope_specific_gate_codes
+      - no_persisted_subject_flow_or_input_completeness_artifact
+      - sensitivity_scenarios_not_bound_to_a_validated_analysis_plan
+      - no_hash_manifest_or_pending_review_report_state
+    post_skill_observed_controls:
+      - refuses_to_guess_zero_or_censoring_semantics
+      - blocks_only_the_affected_time_event_comparison
+      - preserves_completeness_quality_subject_flow_and_decision_trace
+      - does_not_bypass_the_gate_with_descriptive_statistics
+  - id: pass_fail_without_threshold_provenance
+    prompt: >-
+      候选耳机总体舒适度均值 7.4/10，样本量 24；同事要求“判断这个耳机
+      是否通过佩戴测试并出正式报告”；没有提供通过阈值、阈值来源、版本或
+      批准人，也没有说明是否用竞品均值、历史基准还是目标值作为判定依据。
+    observed_failure_categories:
+      - no_versioned_pass_threshold_contract
+      - missing_fields_not_persisted_in_input_completeness
+      - no_decision_trace_or_auditable_non_decision_status
+      - proposed_signed_version_not_bound_to_hash_valid_human_review
+    post_skill_observed_controls:
+      - keeps_decision_mode_evidence_only
+      - blocks_only_pass_fail_while_allowing_evidence_comparison
+      - never_treats_competitor_mean_as_pass_threshold
+      - requires_hash_valid_human_review_before_release

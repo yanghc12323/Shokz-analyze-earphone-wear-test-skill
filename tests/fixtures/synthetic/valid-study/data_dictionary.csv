@@ -1,0 +1,4 @@
+sheet_name,field_name,data_type,required,description
+participants,participant_id,string,true,Anonymous participant identifier
+measurements,value,number,true,Observed metric value
+measurements,scale_direction,string,true,Interpretation direction
