@@ -19,7 +19,7 @@
   },
   "human_review_disposition": {
     "reviewer_role": "human_factors_engineer",
-    "status": "pending"
+    "status": "approved"
   },
   "input_sha256": "8899d2c2594c42531a241cdd35f2d060b2498afa070e4597d6df754e0dbb676a",
   "result": {
