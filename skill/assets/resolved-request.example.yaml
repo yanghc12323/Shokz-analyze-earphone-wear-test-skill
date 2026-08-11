@@ -1,0 +1,18 @@
+schema_version: "1.0"
+study_id: example-earphone-wear-study
+decision_mode: pass_fail
+request_summary: Compare overall comfort between the candidate and reference earphones.
+primary_metrics:
+  - overall_comfort
+comparison_ids:
+  - candidate_vs_reference
+pass_threshold:
+  schema_version: "1.0"
+  kind: pass_threshold
+  metric_id: overall_comfort
+  operator: ge
+  value: 4.0
+  unit: score
+  source: human-factors-team-standard
+  version: "2026.1"
+photo_analysis_requested: false

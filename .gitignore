@@ -2,6 +2,8 @@
 *.egg-info/
 .tmp/
 pytest-cache-files-*/
+.pytest_tmp/
+tests/**/.runtime-*.yaml
 .pytest_cache/
 __pycache__/
 *.py[cod]
