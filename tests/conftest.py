@@ -1,4 +1,7 @@
+import shutil
+from collections.abc import Iterator
 from pathlib import Path
+from uuid import uuid4
 
 import pandas as pd
 import pytest
@@ -57,3 +60,15 @@ def valid_data() -> CanonicalData:
         data_dictionary=pd.DataFrame(),
         input_hash_manifest={"input.xlsx": "a" * 64},
     )
+
+
+@pytest.fixture
+def runtime_path() -> Iterator[Path]:
+    """Provide a sandbox-safe test directory without Windows chmod side effects."""
+
+    root = Path(__file__).resolve().parents[1] / ".tmp" / "tests" / uuid4().hex
+    root.mkdir(parents=True)
+    try:
+        yield root
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
