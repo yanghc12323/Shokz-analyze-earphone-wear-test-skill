@@ -1,0 +1,114 @@
+{
+  "acceptance_kind": "one_shot_blind_0806",
+  "analysis_plan": {
+    "formal_pass_fail": "not_authorized_without_versioned_threshold",
+    "metric_summaries": "execute",
+    "time_to_event": "do_not_execute"
+  },
+  "artifact_hashes": {
+    "freeze_manifest": "da913141f143cfa847453095ebf8575f99207b014fc24a08c8c5d1fd34197443",
+    "source_input": "8899d2c2594c42531a241cdd35f2d060b2498afa070e4597d6df754e0dbb676a"
+  },
+  "frozen_rule_set_sha256": "7f76922f2b7be66d37037434d4a59b90abf82227185885b6c8559feb9d4cba08",
+  "gate_results": {
+    "discomfort_time_inference": "blocked",
+    "issue_codes": [
+      "DISCOMFORT_ZERO_AMBIGUOUS"
+    ],
+    "quantitative_descriptive": "ready"
+  },
+  "human_review_disposition": {
+    "reviewer_role": "human_factors_engineer",
+    "status": "pending"
+  },
+  "input_sha256": "8899d2c2594c42531a241cdd35f2d060b2498afa070e4597d6df754e0dbb676a",
+  "result": {
+    "batch_id": "0806",
+    "discomfort_onset": {
+      "event_field_present": false,
+      "formal_time_summary_authorized": false,
+      "observed_count": 30,
+      "positive_count": 11,
+      "zero_count": 19
+    },
+    "gender_counts": {
+      "女": 15,
+      "男": 15
+    },
+    "input_safety": {
+      "direct_identifier_column_count_removed": 4,
+      "photos_included": false,
+      "raw_feedback_included": false,
+      "raw_identifier_values_included": false
+    },
+    "input_sha256": "8899d2c2594c42531a241cdd35f2d060b2498afa070e4597d6df754e0dbb676a",
+    "metrics": {
+      "comfort": {
+        "max": 9.0,
+        "mean": 6.6666666667,
+        "median": 7.0,
+        "min": 3.0,
+        "n": 30,
+        "sample_sd": 1.8815498625
+      },
+      "overall_wear": {
+        "max": 9.0,
+        "mean": 6.8666666667,
+        "median": 7.0,
+        "min": 3.0,
+        "n": 30,
+        "sample_sd": 1.6553639736
+      },
+      "passive_noise_reduction": {
+        "max": 5.0,
+        "mean": 3.0,
+        "median": 3.0,
+        "min": 1.0,
+        "n": 30,
+        "sample_sd": 1.2034433356
+      },
+      "stability": {
+        "max": 10.0,
+        "mean": 8.0333333333,
+        "median": 8.0,
+        "min": 3.0,
+        "n": 30,
+        "sample_sd": 1.4259499757
+      }
+    },
+    "quality_issues": [
+      {
+        "affected_ids": [],
+        "code": "DISCOMFORT_ZERO_AMBIGUOUS",
+        "evidence": {
+          "event_field_present": false,
+          "nonblank_count": 30,
+          "zero_count": 19
+        },
+        "message": "Zero discomfort onset exists without a separate event-status definition.",
+        "remediation": "Obtain the source definition for zero and a separate event indicator before time-to-event inference.",
+        "schema_version": "1.0",
+        "scope": "metric",
+        "severity": "warning"
+      }
+    ],
+    "report_analyzed_n": null,
+    "report_group_counts": {},
+    "report_recruited_n": null,
+    "schema_version": "1.0",
+    "wear_duration": {
+      "max": 140.0,
+      "mean": 110.9333333333,
+      "median": 120.0,
+      "min": 35.0,
+      "n": 30,
+      "sample_sd": 23.6408957957
+    },
+    "workbook_group_counts": {
+      "M": 20,
+      "S": 10
+    },
+    "workbook_row_count": 30
+  },
+  "schema_version": "1.0"
+}
