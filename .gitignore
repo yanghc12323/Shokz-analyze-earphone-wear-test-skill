@@ -14,3 +14,6 @@ htmlcov/
 dist/
 build/
 artifacts/
+node_modules/
+outputs/
+tools/.artifact_previews/

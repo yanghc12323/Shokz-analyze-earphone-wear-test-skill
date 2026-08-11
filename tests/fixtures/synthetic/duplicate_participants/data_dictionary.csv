@@ -1,0 +1,2 @@
+sheet_name,field_name,data_type,required,description
+participants,participant_id,string,true,Anonymous participant identifier

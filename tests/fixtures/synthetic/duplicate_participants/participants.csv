@@ -1,0 +1,3 @@
+participant_id,group_id,included
+P001,candidate,true
+P001,reference,true
